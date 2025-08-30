@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Morcovi bio",
+    "description": "Morcovi proaspeți din grădină, crescuți organic.",
+    "price": 3.5
+  },
+  {
+    "id": 2,
+    "name": "Suc de roșii",
+    "description": "Conservă artizanală de suc de roșii, fără conservanți.",
+    "price": 8
+  },
+  {
+    "id": 3,
+    "name": "Gem de prune",
+    "description": "Gem de prune făcut acasă, fără zahăr adăugat.",
+    "price": 12
+  }
+]

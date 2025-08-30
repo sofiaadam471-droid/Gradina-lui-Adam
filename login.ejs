@@ -1,0 +1,15 @@
+<section class="page-section">
+  <div class="container">
+    <h1>Autentificare</h1>
+    <% if (error) { %>
+    <p class="error"><%= error %></p>
+    <% } %>
+    <form action="/login" method="POST" class="auth-form">
+      <label>Utilizator</label>
+      <input type="text" name="username" required />
+      <label>Parolă</label>
+      <input type="password" name="password" required />
+      <button type="submit" class="btn btn-primary">Intră în cont</button>
+    </form>
+  </div>
+</section>

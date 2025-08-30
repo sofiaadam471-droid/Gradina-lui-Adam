@@ -1,0 +1,31 @@
+{
+  "name": "gradina-lui-adam",
+  "version": "1.0.0",
+  "description": "Magazin online pentru Grădina lui Adam - site pentru vânzarea de legume, conserve și produse artizanale bio.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "magazin",
+    "legume",
+    "conserve",
+    "bio",
+    "romanian"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.9",
+    "express-ejs-layouts": "^2.5.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "method-override": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}

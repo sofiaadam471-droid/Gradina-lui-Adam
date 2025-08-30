@@ -1,0 +1,65 @@
+<section class="page-section">
+  <div class="container">
+    <h1>Panou administrare</h1>
+    <h2>Adaugă produs</h2>
+    <form action="/admin/products/add" method="POST" class="admin-form">
+      <label>Denumire</label>
+      <input type="text" name="name" required />
+      <label>Descriere</label>
+      <textarea name="description" rows="3" required></textarea>
+      <label>Pret (lei)</label>
+      <input type="number" step="0.01" name="price" required />
+      <button type="submit" class="btn btn-primary">Adaugă</button>
+    </form>
+    <h2>Produse existente</h2>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nume</th>
+          <th>Preț</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(function(p) { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><%= p.name %></td>
+          <td><%= p.price.toFixed(2) %> lei</td>
+          <td>
+            <form action="/admin/products/delete/<%= p.id %>" method="POST">
+              <button type="submit" class="btn btn-secondary">Șterge</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <h2>Comenzi plasate</h2>
+    <% if (orders.length === 0) { %>
+    <p>Nu există comenzi încă.</p>
+    <% } else { %>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID comandă</th>
+          <th>Utilizator</th>
+          <th>Total (lei)</th>
+          <th>Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(function(o) { %>
+        <tr>
+          <td><%= o.id %></td>
+          <td><%= o.userId %></td>
+          <td><%= o.total.toFixed(2) %> lei</td>
+          <td><%= new Date(o.date).toLocaleString('ro-RO') %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <% } %>
+  </div>
+</section>

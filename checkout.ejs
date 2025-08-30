@@ -1,0 +1,50 @@
+<section class="page-section">
+  <div class="container">
+    <h1>Finalizează comanda</h1>
+    <% if (cart.length === 0) { %>
+    <p>Coșul tău este gol.</p>
+    <% } else { %>
+    <h3>Rezumat comandă</h3>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Produs</th>
+          <th>Cantitate</th>
+          <th>Preț</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% cart.forEach(function(item) { %>
+        <tr>
+          <td><%= item.name %></td>
+          <td><%= item.quantity %></td>
+          <td><%= item.price.toFixed(2) %> lei</td>
+          <td><%= (item.quantity * item.price).toFixed(2) %> lei</td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <p>
+      <strong>Total de plată:</strong>
+      <%= cart.reduce(function(sum, item) { return sum + item.price * item.quantity; }, 0).toFixed(2) %>
+      lei
+    </p>
+    <p>
+      Alege metoda de plată (demonstrație):
+    </p>
+    <form action="/checkout" method="POST" class="checkout-form">
+      <label>
+        <input type="radio" name="payment" value="card" checked /> Card (Stripe)
+      </label>
+      <label>
+        <input type="radio" name="payment" value="paypal" /> PayPal
+      </label>
+      <label>
+        <input type="radio" name="payment" value="cash" /> Cash la livrare
+      </label>
+      <button type="submit" class="btn btn-primary">Plasează comanda</button>
+    </form>
+    <% } %>
+  </div>
+</section>

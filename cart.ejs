@@ -1,0 +1,43 @@
+<section class="page-section">
+  <div class="container">
+    <h1>Coș de cumpărături</h1>
+    <% if (cart.length === 0) { %>
+    <p>Coșul tău este gol. Adaugă produse din <a href="/produse">catalog</a>.</p>
+    <% } else { %>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Produs</th>
+          <th>Cantitate</th>
+          <th>Pret unitar</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% cart.forEach(function(item) { %>
+        <tr>
+          <td><%= item.name %></td>
+          <td><%= item.quantity %></td>
+          <td><%= item.price.toFixed(2) %> lei</td>
+          <td><%= (item.quantity * item.price).toFixed(2) %> lei</td>
+          <td>
+            <form action="/cart/remove/<%= item.id %>" method="POST">
+              <button type="submit" class="btn btn-secondary">Șterge</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <div class="cart-summary">
+      <p>
+        <strong>Total:</strong>
+        <%= cart.reduce(function(sum, item) { return sum + item.price * item.quantity; }, 0).toFixed(2) %>
+        lei
+      </p>
+      <a href="/checkout" class="btn btn-primary">Finalizează comanda</a>
+    </div>
+    <% } %>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<section class="page-section">
+  <div class="container">
+    <h1>Comandă plasată cu succes</h1>
+    <p>Îți mulțumim pentru comanda ta!</p>
+    <p>
+      Număr comandă: <strong>#<%= order.id %></strong>
+      <br />
+      Total: <strong><%= order.total.toFixed(2) %> lei</strong>
+    </p>
+    <p>Vei primi un email cu detaliile comenzii în curând.</p>
+    <a href="/produse" class="btn btn-secondary">Continuă cumpărăturile</a>
+  </div>
+</section>
